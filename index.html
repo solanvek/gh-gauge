@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A simple CLI & Web tool for Github Issue & PR analytics." />
+    <link rel="icon" />
+    <meta name="referrer" content="no-referrer" />
+    <title>gh-gauge</title>
+    <script>
+      // Prevent FOUC.
+      {
+        const root = document.documentElement;
+        let saved;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch {}
+        if (saved === "dark" || saved === "light") root.dataset.initialPreference = saved;
+        root.dataset.theme =
+          root.dataset.initialPreference ??
+          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/web/main.tsx"></script>
+  </body>
+</html>

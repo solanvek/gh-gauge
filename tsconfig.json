@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/typescript/schemas/tsconfig.schema.json",
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "ES2026.TypedArrays", "DOM", "DOM.Iterable"],
+    "module": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node", "vite/client"],
+    "jsx": "react-jsx",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src", "worker", "tests", "vite.config.ts"]
+}

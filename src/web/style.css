@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #f6f8fa;
+  --color-panel: #ffffff;
+  --color-ink: #1f2328;
+  --color-muted: #59636e;
+  --color-line: #d1d9e0;
+  --color-grid: #d1d9e0b3;
+  --color-control: #f6f8fa;
+  --color-hover: #eff2f5;
+  --color-primary: #1f883d;
+  --color-primary-hover: #1c8139;
+  --color-primary-border: #1f232826;
+  --color-accent: #0969da;
+  --color-soft: #ddf4ff;
+  --color-success: #1a7f37;
+  --color-severe: #bc4c00;
+  --color-done: #8250df;
+  --color-danger: #d1242f;
+  --color-danger-soft: #ffebe9;
+}
+
+@utility shadow-panel {
+  box-shadow: var(--shadow-panel);
+}
+@utility shadow-floating {
+  box-shadow: var(--shadow-floating);
+}
+
+@layer base {
+  :root {
+    --shadow-panel: 0 1px 1px 0 #1f23280d;
+    --shadow-floating: 0 6px 12px -3px #25292e0a, 0 6px 18px 0 #25292e1f;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-page: #0d1117;
+    --color-panel: #151b23;
+    --color-ink: #f0f6fc;
+    --color-muted: #9198a1;
+    --color-line: #3d444d;
+    --color-grid: #3d444db3;
+    --color-control: #212830;
+    --color-hover: #262c36;
+    --color-primary: #238636;
+    --color-primary-hover: #08792b;
+    --color-primary-border: #ffffff26;
+    --color-accent: #4493f8;
+    --color-soft: #388bfd1a;
+    --color-success: #3fb950;
+    --color-severe: #db6d28;
+    --color-done: #ab7df8;
+    --color-danger: #f85149;
+    --color-danger-soft: #f851491a;
+    --shadow-panel: 0 1px 1px 0 #010409cc;
+    --shadow-floating: 0 6px 12px -3px #01040966, 0 6px 18px 0 #01040966;
+  }
+
+  body {
+    @apply bg-page text-sm text-ink tracking-[-0.015em] antialiased;
+  }
+  button,
+  a {
+    @apply touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent;
+  }
+  button {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-medium whitespace-nowrap text-ink transition-colors hover:bg-hover disabled:cursor-default disabled:opacity-50;
+  }
+  input {
+    @apply min-w-0 outline-none placeholder:text-muted;
+  }
+  svg {
+    @apply shrink-0;
+  }
+  .lucide {
+    stroke-width: 1.85;
+  }
+  h2 {
+    @apply text-sm font-semibold tracking-tight sm:text-base;
+  }
+  th,
+  td {
+    @apply border-b border-line px-2 py-3 first:pl-0 first:text-left;
+  }
+}
+
+@layer components {
+  .page-width {
+    @apply mx-auto w-[92%] max-w-295 sm:max-lg:w-[94%];
+  }
+  .panel-grid {
+    @apply my-3 grid gap-3 sm:my-4 sm:gap-4;
+  }
+  .panel {
+    @apply min-w-0 rounded-xl border border-line bg-panel shadow-panel sm:rounded-2xl;
+  }
+  section.panel {
+    @apply p-4 lg:px-6 lg:py-5;
+  }
+  .panel-head {
+    @apply flex items-center justify-between gap-2 sm:gap-3;
+  }
+  .action-menu {
+    @apply m-auto w-max min-w-36 rounded-xl border border-line bg-panel p-1 text-ink shadow-floating;
+  }
+  .action-menu > button {
+    @apply flex h-8 w-full justify-start px-2;
+  }
+  .chart {
+    @apply relative h-50 touch-pan-y has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent;
+  }
+  .chart-backlog {
+    @apply mt-3 h-62 sm:mt-5;
+  }
+  .chart-empty {
+    @apply grid place-items-center text-muted;
+  }
+}
+
+@supports (top: anchor(bottom)) {
+  .action-menu {
+    margin: calc(var(--spacing) * 2) 0 0;
+    inset: anchor(bottom) anchor(right) auto auto;
+    position-try-fallbacks: flip-block;
+  }
+}

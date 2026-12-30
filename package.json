@@ -1,0 +1,67 @@
+{
+  "name": "gh-gauge",
+  "version": "0.1.0",
+  "description": "Issue and pull request analytics in your browser and terminal",
+  "keywords": [
+    "analytics",
+    "cli",
+    "github",
+    "issues",
+    "pull-requests"
+  ],
+  "homepage": "https://solanvek.github.io/gh-gauge/",
+  "bugs": {
+    "url": "https://github.com/solanvek/gh-gauge/issues"
+  },
+  "license": "MIT",
+  "author": "solanvek",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/solanvek/gh-gauge.git"
+  },
+  "bin": {
+    "gh-gauge": "dist/cli.js"
+  },
+  "files": [
+    "dist/cli.js"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsc && vp pack && vp build",
+    "cli": "node src/cli.ts",
+    "prepare": "vp config",
+    "prepack": "vp pack",
+    "deploy:auth": "pnpm dlx wrangler@4.177.0 deploy --cwd worker --secrets-file .env"
+  },
+  "devDependencies": {
+    "@octokit/core": "^7.0.8",
+    "@octokit/plugin-paginate-rest": "^16.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/d3-array": "^3.2.2",
+    "@types/d3-dsv": "^3.0.7",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@web3-storage/parse-link-header": "^3.1.0",
+    "commander": "^15.1.0",
+    "d3-array": "^3.2.5",
+    "d3-dsv": "^3.0.2",
+    "echarts": "^6.1.0",
+    "es-toolkit": "^1.54.0",
+    "fake-indexeddb": "^6.2.9",
+    "git-url-parse": "^17.0.1",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "packageManager": "pnpm@12.29.0"
+}
